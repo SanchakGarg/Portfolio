@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLA thesis · Sanchak Garg</title>
+  <meta name="description" content="Undergrad thesis in Physical AI: training an SO-101 arm with vision-language-action models, then making them generalise.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='10' x2='22' y2='4' stroke='%2317142E' stroke-width='3'/%3E%3Ccircle cx='22' cy='4' r='3.5' fill='%23FF3D7F'/%3E%3Crect x='4' y='10' width='36' height='32' rx='9' fill='%23FFD23F' stroke='%2317142E' stroke-width='3'/%3E%3Crect x='9' y='16' width='26' height='14' rx='6' fill='%2317142E'/%3E%3Ccircle cx='17' cy='23' r='3' fill='%2300C2A0'/%3E%3Ccircle cx='27' cy='23' r='3' fill='%2300C2A0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body style="--accent: #6F85FF;">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 24)"><line x1="22" y1="10" x2="22" y2="4" stroke="#17142E" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="22" cy="4" r="3.2" fill="#FF3D7F" stroke="#17142E" stroke-width="2"/><rect x="5" y="10" width="34" height="30" rx="9" fill="#FFD23F" stroke="#17142E" stroke-width="2.5"/><rect x="10" y="16" width="24" height="13" rx="6" fill="#17142E"/><g class="eyes"><circle cx="17" cy="22.5" r="2.8" fill="#00C2A0"/><circle cx="27" cy="22.5" r="2.8" fill="#00C2A0"/></g><path d="M17.5 34 q4.5 3 9 0" fill="none" stroke="#17142E" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+      <span>Sanchak Garg</span>
+    </a>
+    <ul>
+      <li><a class="link" href="../index.html#about">About</a></li>
+      <li><a class="link" href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a class="link" href="../index.html#experience">Experience</a></li>
+      <li><a class="link" href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="p-hero" data-mouse-root>
+  <div class="bgword" data-xspeed="-0.4" aria-hidden="true" style="top: auto; bottom: -30px; -webkit-text-stroke-color: rgba(23,20,46,.1);">see · read · act</div>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
+      <span class="tag" style="color: #17142E;">Project 02 / 06</span>
+    </div>
+    <div class="p-grid">
+      <div>
+        <span class="tag" style="color: #17142E;">Undergrad thesis · Physical AI</span>
+        <h1 style="margin-top: 14px;">Teaching an arm with <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">words</span></h1>
+        <p class="lead">My fourth-year thesis is on vision-language-action (VLA) models: robot policies that look through a camera, read an instruction and move the arm. I set up an SO-101 arm to test them on. This semester I'm training it on real tasks. Next, I want to find out how to make these models hold up in situations they weren't trained for.</p>
+      </div>
+      <div class="p-art" aria-hidden="true">
+        <div class="ill" data-speed="0.08" data-mouse="-10">
+          <svg viewBox="0 0 440 400">
+            <line class="st" x1="20" y1="350" x2="430" y2="350"/>
+            <line class="st" x1="236" y1="344" x2="292" y2="334" style="stroke: #2F4BFF; stroke-width: 8;"/>
+            <rect class="st wf" x="360" y="298" width="44" height="52" rx="6"/>
+            <line class="st" x1="372" y1="298" x2="366" y2="262" style="stroke: #FF3D7F; stroke-width: 6;"/>
+            <line class="st" x1="388" y1="298" x2="394" y2="258" style="stroke: #00C2A0; stroke-width: 6;"/>
+            <rect class="st wf" x="80" y="322" width="120" height="28" rx="6"/>
+            <rect class="st wf" x="115" y="296" width="50" height="28" rx="6"/>
+            <g class="sway-1" style="transform-origin: 140px 300px;">
+              <line class="st" x1="140" y1="300" x2="220" y2="160" style="stroke-width: 26;"/>
+              <line x1="140" y1="300" x2="220" y2="160" style="stroke: #FFD23F; stroke-width: 17; stroke-linecap: round;"/>
+              <circle class="st wf" cx="140" cy="300" r="13"/>
+              <g class="sway-2" style="transform-origin: 220px 160px;">
+                <line class="st" x1="220" y1="160" x2="330" y2="200" style="stroke-width: 22;"/>
+                <line x1="220" y1="160" x2="330" y2="200" style="stroke: #FFD23F; stroke-width: 13; stroke-linecap: round;"/>
+                <rect class="st wf" x="292" y="168" width="24" height="16" rx="3"/>
+                <circle class="ink" cx="304" cy="176" r="3.5"/>
+                <path class="st wf" d="M338 206 L372 236 L362 246 L330 214 Z"/>
+                <path class="st wf" d="M324 208 L332 252 L319 254 L316 214 Z"/>
+                <circle class="st wf" cx="330" cy="200" r="12"/>
+              </g>
+              <circle class="st wf" cx="220" cy="160" r="16"/>
+            </g>
+          </svg>
+        </div>
+        <div style="position: absolute; top: 2%; right: 0; z-index: 3;" data-mouse="24" data-speed="-0.15">
+          <div class="sticker" style="position: relative; transform: rotate(4deg);">"put the pen<br>in the stand"</div>
+        </div>
+        <div style="position: absolute; bottom: 30%; left: -2%; z-index: 3;" data-mouse="-20" data-speed="-0.25">
+          <div class="sticker" style="position: relative; transform: rotate(-6deg); background: #FFD23F; font-family: var(--mono); font-size: 13px;">SO-101</div>
+        </div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Thesis researcher</dd></div>
+      <div><dt>Where</dt><dd>Ashoka University</dd></div>
+      <div><dt>When</dt><dd>4th year, ongoing</dd></div>
+      <div><dt>Stack</dt><dd>LeRobot, MuJoCo, Slurm</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ WHAT IS A VLA ============ -->
+<section class="section">
+  <div class="bgword" data-xspeed="0.3" aria-hidden="true" style="left: -30%;">vla · vla · vla · vla</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">01 —</span>
+      <h2>What's a <span class="hl">VLA</span>?</h2>
+      <p class="lead">One model that looks, reads and decides what the arm does next.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="box"><span class="tag">See</span><h3>Camera</h3><p>Images of the desk and what's on it.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Read</span><h3>Instruction</h3><p>Plain words, like "put the pen in the stand".</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box hot"><span class="tag" style="color: #17142E;">Decide</span><h3>VLA model</h3><p style="color: #17142E;">Vision + language in, robot actions out.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Act</span><h3>SO-101 arm</h3><p>It moves, the camera sees the result, and the loop repeats.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SETUP ============ -->
+<section class="section" style="background: var(--paper-2); border-block: 2.5px solid var(--ink);">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">02 —</span>
+        <h2>The setup</h2>
+        <p class="muted">A real arm for testing, and a simulated twin so I can record and evaluate fast.</p>
+      </div>
+      <div class="main">
+        <figure class="figure reveal" style="--r: .8deg;">
+          <img src="../assets/img/so101-desk-sim.png" alt="Simulated SO-101 arm in yellow on a grey desk with pens, cups, crumpled paper, a blue tray and a bin" width="1400" height="900" loading="lazy">
+          <figcaption>My MuJoCo desk scene: the SO-101 with pens, erasers, crumpled paper, a tray and a bin. Desk layouts are generated, so I can test on ones the robot has never seen.</figcaption>
+        </figure>
+        <ul class="reveal" style="margin: 10px 0 0; padding-left: 22px; display: grid; gap: 12px;">
+          <li>Set up the <b>SO-101</b> arm for testing, with my own forward kinematics and closed-form inverse kinematics.</li>
+          <li>Three desk tasks: <b>pens → pen stand</b>, <b>erasers → eraser box</b>, <b>crumpled paper → bin</b>.</li>
+          <li>100 scripted demonstrations per task, recorded as LeRobot datasets.</li>
+          <li><b>ACT</b> as a baseline, then VLAs: <b>SmolVLA</b> across all three tasks, <b>SpatialVLA</b> with a LoRA fine-tune, and <b>π0.5</b>, trained on a Slurm GPU cluster.</li>
+          <li>Evaluation on fresh desk layouts the demos never used.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">03 —</span>
+      <h2>Where it's going</h2>
+    </div>
+    <div class="roadmap">
+      <div class="card phase reveal" style="--r: -1deg;">
+        <span class="when" style="--c: #00C2A0;">Done</span>
+        <h3>Get the arm ready</h3>
+        <p>SO-101 set up for testing, kinematics written, and a simulated desk to record demos in.</p>
+      </div>
+      <div class="card phase current reveal" style="--d: .08s;">
+        <span class="when" style="--c: #FFD23F;">This semester</span>
+        <h3>Train a VLA on a task</h3>
+        <p>Record demonstrations, train the models, and measure how often the arm actually finishes the job.</p>
+      </div>
+      <div class="card phase reveal" style="--r: 1deg; --d: .16s;">
+        <span class="when" style="--c: #8FA0FF;">Next two semesters · thesis</span>
+        <h3>Make it generalise</h3>
+        <p>How can these models cope with situations they weren't trained for? I'm still narrowing the exact question. Directions I'm weighing:</p>
+        <ul><li>new objects</li><li>new desk layouts and clutter</li><li>new ways of phrasing the instruction</li></ul>
+      </div>
+    </div>
+    <p class="pull reveal" style="margin-top: clamp(50px, 7vw, 80px); max-width: 30ch;">A robot that only works on the desk it learned on isn't much use. I want to know what it takes to make one work on yours.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">04 —</span>
+      <h2>More pictures</h2>
+    </div>
+    <!-- TODO: replace each .slot with a <figure class="figure"> holding your photo or video still -->
+    <div class="gallery">
+      <figure class="figure reveal">
+        <img src="../assets/img/so101-desk-top.png" alt="Top-down view of the simulated desk scene" width="1400" height="900" loading="lazy">
+        <figcaption>The same desk from above.</figcaption>
+      </figure>
+      <div class="slot reveal" style="--d: .08s;">The real SO-101 on my desk<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .16s;">A policy rollout<span>add a video still</span></div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="open-duck.html" style="--c: #FFD23F;">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color: #17142E;">Next project · 03</span>
+      <h2>Open Duck Mini</h2>
+    </div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  </div>
+</a>
+<footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
+
+</main>
+<script src="../assets/js/site.js?v=20261116"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vSLAM + UWB UGV · Sanchak Garg</title>
+  <meta name="description" content="A ground robot that maps with visual SLAM and locates itself on its own UWB network, built for the Embedded Systems course.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='10' x2='22' y2='4' stroke='%2317142E' stroke-width='3'/%3E%3Ccircle cx='22' cy='4' r='3.5' fill='%23FF3D7F'/%3E%3Crect x='4' y='10' width='36' height='32' rx='9' fill='%23FFD23F' stroke='%2317142E' stroke-width='3'/%3E%3Crect x='9' y='16' width='26' height='14' rx='6' fill='%2317142E'/%3E%3Ccircle cx='17' cy='23' r='3' fill='%2300C2A0'/%3E%3Ccircle cx='27' cy='23' r='3' fill='%2300C2A0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body style="--accent: #00C2A0;">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 24)"><line x1="22" y1="10" x2="22" y2="4" stroke="#17142E" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="22" cy="4" r="3.2" fill="#FF3D7F" stroke="#17142E" stroke-width="2"/><rect x="5" y="10" width="34" height="30" rx="9" fill="#FFD23F" stroke="#17142E" stroke-width="2.5"/><rect x="10" y="16" width="24" height="13" rx="6" fill="#17142E"/><g class="eyes"><circle cx="17" cy="22.5" r="2.8" fill="#00C2A0"/><circle cx="27" cy="22.5" r="2.8" fill="#00C2A0"/></g><path d="M17.5 34 q4.5 3 9 0" fill="none" stroke="#17142E" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+      <span>Sanchak Garg</span>
+    </a>
+    <ul>
+      <li><a class="link" href="../index.html#about">About</a></li>
+      <li><a class="link" href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a class="link" href="../index.html#experience">Experience</a></li>
+      <li><a class="link" href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="p-hero" data-mouse-root>
+  <div class="bgword" data-xspeed="-0.4" aria-hidden="true" style="top: auto; bottom: -30px; -webkit-text-stroke-color: rgba(23,20,46,.1);">where am i · where am i</div>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
+      <span class="tag" style="color: #17142E;">Project 04 / 06</span>
+    </div>
+    <div class="p-grid">
+      <div>
+        <span class="tag" style="color: #17142E;">Embedded Systems course · Ashoka University</span>
+        <h1 style="margin-top: 14px;">A robot that finds its <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">own way</span></h1>
+        <p class="lead">For our Embedded Systems course, we're building a ground robot that maps the room with visual SLAM and knows where it is from its own UWB network, so it can get around without anyone driving it.</p>
+      </div>
+      <div class="p-art" aria-hidden="true">
+        <div class="ill" data-speed="0.08" data-mouse="-12">
+          <svg viewBox="0 0 440 400">
+            <line class="st" x1="20" y1="336" x2="430" y2="336"/>
+            <path class="st wave" d="M118 124 a30 30 0 0 1 44 0"/>
+            <path class="st wave w2" d="M106 106 a48 48 0 0 1 68 0"/>
+            <path class="st wave w3" d="M94 88 a66 66 0 0 1 92 0"/>
+            <line class="st" x1="140" y1="220" x2="140" y2="152"/>
+            <circle class="st wf" cx="140" cy="146" r="8"/>
+            <line class="st" x1="300" y1="220" x2="300" y2="178"/>
+            <rect class="st wf" x="274" y="148" width="54" height="32" rx="6"/>
+            <circle class="ink" cx="314" cy="164" r="7"/>
+            <path d="M330 164 L420 120 L420 210 Z" style="fill: rgba(255,255,255,.35); stroke: none;"/>
+            <rect class="st wf" x="100" y="220" width="240" height="70" rx="12"/>
+            <rect class="st" x="170" y="234" width="80" height="30" rx="4" style="fill: #FFD23F;"/>
+            <path class="st" d="M180 234 v-8 M196 234 v-8 M212 234 v-8 M228 234 v-8 M244 234 v-8"/>
+            <circle class="st wf" cx="150" cy="300" r="34"/><circle class="st" cx="150" cy="300" r="10"/>
+            <circle class="st wf" cx="290" cy="300" r="34"/><circle class="st" cx="290" cy="300" r="10"/>
+          </svg>
+        </div>
+        <div style="position: absolute; top: 2%; right: 2%; z-index: 3;" data-mouse="26" data-speed="-0.18">
+          <div class="sticker" style="position: relative; transform: rotate(5deg); display: flex; align-items: center; gap: 10px;">
+            <svg viewBox="0 0 40 40" style="width: 30px; height: 30px;" fill="#FFD23F" stroke="#17142E" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><polygon points="20,4 36,34 4,34"/></svg>
+            UWB anchor
+          </div>
+        </div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>Course</dt><dd>Embedded Systems</dd></div>
+      <div><dt>Goal</dt><dd>Navigate on its own</dd></div>
+      <div><dt>Localisation</dt><dd>vSLAM + UWB</dd></div>
+      <div><dt>UWB network</dt><dd>Sarthak Rathi</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ THE PLAN (animated field) ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">01 —</span>
+      <h2>The plan, drawn out</h2>
+      <p class="lead">Anchors in the corners of the room, a camera on the robot, and a path it picks for itself.</p>
+    </div>
+    <div class="field reveal" role="img" aria-label="Diagram: four UWB anchors in the corners of a room, obstacles mapped by visual SLAM, and the robot following a planned path between them.">
+      <svg viewBox="0 0 1000 560" aria-hidden="true">
+        <g fill="none" stroke="#00C2A0" stroke-width="3">
+          <circle class="ring" cx="70" cy="70" r="150"/><circle class="ring" cx="930" cy="70" r="150" style="animation-delay: .75s;"/>
+          <circle class="ring" cx="70" cy="490" r="150" style="animation-delay: 1.5s;"/><circle class="ring" cx="930" cy="490" r="150" style="animation-delay: 2.25s;"/>
+        </g>
+        <g fill="#FFD23F" stroke="#17142E" stroke-width="3" stroke-linejoin="round">
+          <polygon points="70,48 92,88 48,88"/><polygon points="930,48 952,88 908,88"/><polygon points="70,468 92,508 48,508"/><polygon points="930,468 952,508 908,508"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#17142E">
+          <text x="104" y="76">UWB anchor</text>
+          <text x="330" y="128">obstacle (mapped)</text>
+          <text x="560" y="480">planned path</text>
+        </g>
+        <g fill="rgba(23,20,46,.06)" stroke="#17142E" stroke-width="3" stroke-linejoin="round">
+          <rect x="320" y="140" width="140" height="80" rx="6"/>
+          <rect x="640" y="330" width="150" height="80" rx="6"/>
+        </g>
+        <g stroke="#FF3D7F" stroke-width="3.5" stroke-linecap="round">
+          <path class="blink" d="M300 130 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: .4s;" d="M470 230 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: .9s;" d="M620 320 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: 1.3s;" d="M800 420 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: .2s;" d="M462 132 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: 1.1s;" d="M630 416 l12 12 m0 -12 l-12 12"/>
+          <path class="blink" style="animation-delay: .6s;" d="M210 300 l12 12 m0 -12 l-12 12"/>
+        </g>
+        <path id="ugv-path" d="M150 430 C 250 330, 300 300, 400 300 S 560 260, 560 200 S 700 120, 840 240" fill="none" stroke="#17142E" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+        <circle cx="840" cy="240" r="12" fill="#00C2A0" stroke="#17142E" stroke-width="3"/>
+        <g>
+          <path d="M26 0 L130 -56 L130 56 Z" fill="rgba(0,194,160,.18)"/>
+          <rect x="-30" y="-20" width="60" height="40" rx="8" fill="#fff" stroke="#17142E" stroke-width="3"/>
+          <rect x="-24" y="-28" width="20" height="8" rx="2" fill="#17142E"/><rect x="4" y="-28" width="20" height="8" rx="2" fill="#17142E"/>
+          <rect x="-24" y="20" width="20" height="8" rx="2" fill="#17142E"/><rect x="4" y="20" width="20" height="8" rx="2" fill="#17142E"/>
+          <circle cx="18" cy="0" r="6" fill="#17142E"/>
+          <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear">
+            <mpath href="#ugv-path"/>
+          </animateMotion>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO WAYS ============ -->
+<section class="section" style="background: var(--paper-2); border-block: 2.5px solid var(--ink);">
+  <div class="bgword" data-xspeed="0.3" aria-hidden="true" style="left: -30%;">map · range · fuse</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">02 —</span>
+      <h2>Two ways to know <span class="hl hl-mint">where you are</span></h2>
+      <p class="lead">Each one covers for what the other is bad at.</p>
+    </div>
+    <div class="compare">
+      <div class="card reveal" style="background: #fff;">
+        <span class="tag">Camera</span>
+        <h3>Visual SLAM</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Builds a map of the room from what the camera sees</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tracks fine motion and finds obstacles</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C8125A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Can drift over time</span></li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--d: .1s; background: #fff;">
+        <span class="tag">Radio</span>
+        <h3>UWB network</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Ranges to fixed anchors to get a position in the room</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Doesn't drift</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C8125A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>No map, and coarser than vision</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow reveal" style="margin-top: clamp(40px, 5vw, 60px);">
+      <div class="box"><span class="tag">Sense</span><h3>Camera</h3><p>Frames from the robot's camera.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Map</span><h3>vSLAM</h3><p>A map, plus where we are in it.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box hot"><span class="tag" style="color: #17142E;">Anchor</span><h3>+ UWB</h3><p style="color: #17142E;">Pin that position to the room.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Go</span><h3>Plan + drive</h3><p>Pick a path and follow it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">03 —</span>
+        <h2>Who's building what</h2>
+      </div>
+      <div class="main">
+        <div class="card reveal" style="--r: -.6deg;">
+          <span class="tag">The robot</span>
+          <h3 style="font-size: 26px; margin: 6px 0 8px;">UGV, vSLAM and navigation</h3>
+          <p class="muted">Getting the ground robot running on visual SLAM and driving itself around.</p>
+        </div>
+        <div class="card reveal" style="--r: .6deg; --d: .08s; background: #EDFBF7;">
+          <span class="tag">The network</span>
+          <h3 style="font-size: 26px; margin: 6px 0 8px;">UWB network · Sarthak Rathi</h3>
+          <p class="muted">Sarthak, my peer in the Embedded Systems lab, is building the UWB network the robot uses to find itself.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">04 —</span>
+      <h2>Build log</h2>
+    </div>
+    <!-- TODO: replace each .slot with a <figure class="figure"> holding your photo -->
+    <div class="gallery">
+      <div class="slot reveal">The UGV<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .08s;">A vSLAM map of the lab<span>add screenshot</span></div>
+      <div class="slot reveal" style="--d: .16s;">A UWB anchor<span>add photo</span></div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="tonk.html" style="--c: #FF7A1A;">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color: #17142E;">Next project · 05</span>
+      <h2>Tonk, a heavy-duty UGV</h2>
+    </div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  </div>
+</a>
+<footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
+
+</main>
+<script src="../assets/js/site.js?v=20261116"></script>
+</body>
+</html>

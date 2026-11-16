@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexagon wall · Sanchak Garg</title>
+  <meta name="description" content="Rebuilding a graph-algorithm light wall so every LED can be swapped without a soldering iron.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='10' x2='22' y2='4' stroke='%2317142E' stroke-width='3'/%3E%3Ccircle cx='22' cy='4' r='3.5' fill='%23FF3D7F'/%3E%3Crect x='4' y='10' width='36' height='32' rx='9' fill='%23FFD23F' stroke='%2317142E' stroke-width='3'/%3E%3Crect x='9' y='16' width='26' height='14' rx='6' fill='%2317142E'/%3E%3Ccircle cx='17' cy='23' r='3' fill='%2300C2A0'/%3E%3Ccircle cx='27' cy='23' r='3' fill='%2300C2A0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body style="--accent: #FF3D7F;">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 24)"><line x1="22" y1="10" x2="22" y2="4" stroke="#17142E" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="22" cy="4" r="3.2" fill="#FF3D7F" stroke="#17142E" stroke-width="2"/><rect x="5" y="10" width="34" height="30" rx="9" fill="#FFD23F" stroke="#17142E" stroke-width="2.5"/><rect x="10" y="16" width="24" height="13" rx="6" fill="#17142E"/><g class="eyes"><circle cx="17" cy="22.5" r="2.8" fill="#00C2A0"/><circle cx="27" cy="22.5" r="2.8" fill="#00C2A0"/></g><path d="M17.5 34 q4.5 3 9 0" fill="none" stroke="#17142E" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+      <span>Sanchak Garg</span>
+    </a>
+    <ul>
+      <li><a class="link" href="../index.html#about">About</a></li>
+      <li><a class="link" href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a class="link" href="../index.html#experience">Experience</a></li>
+      <li><a class="link" href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="p-hero dark" data-mouse-root>
+  <div class="bgword" data-xspeed="-0.4" aria-hidden="true" style="top: auto; bottom: -30px;">bfs · dfs · bfs</div>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
+      <span class="tag">Project 01 / 06</span>
+    </div>
+    <div class="p-grid">
+      <div>
+        <span class="tag" style="color: #FF8FB3;">Makerspace, Ashoka University · Summer internship</span>
+        <h1 style="margin-top: 14px;">The <span style="color: #FF3D7F;">Hexagon</span> wall</h1>
+        <p class="lead">A honeycomb of nodes and LED edges that lights up graph algorithms like BFS and DFS as they run. Seniors built the first one for a course. I rebuilt it so it's easy to put together, easy to fix, and easy to grow.</p>
+      </div>
+      <div class="p-art" aria-hidden="true">
+        <div style="position: absolute; inset: 0;" data-mouse="-16" data-speed="0.1">
+          <svg class="lattice" data-cols="5" data-rows="3" style="width: 100%; height: 100%;"></svg>
+        </div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Redesign for assembly and repair</dd></div>
+      <div><dt>Where</dt><dd>Makerspace, Ashoka University</dd></div>
+      <div><dt>When</dt><dd>Summer 2025 internship</dd></div>
+      <div><dt>Tools</dt><dd>KiCad, Onshape, 3D printing</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ STORY ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">01 —</span>
+        <h2>Where it started</h2>
+      </div>
+      <div class="main reveal">
+        <p>A couple of seniors built the first Hexagon wall for a course at Ashoka. The idea: lay a graph out as a honeycomb of nodes and LED edges, then light it up step by step as a search algorithm explores it. It made BFS and DFS easy to see, and it also happened to be a really good lighting display.</p>
+        <p class="pull">It looked great, and it was a nightmare to fix.</p>
+        <p>The first version was hard-wired. The LEDs were soldered into one long run, so when one failed, fixing it meant desoldering half the display. Putting it together took ages, and adding more hexagons wasn't realistic. My summer internship at the makerspace was about changing that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="compare">
+      <div class="card reveal">
+        <span class="tag">Before</span>
+        <h3>Hard-wired</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C8125A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>LEDs soldered together in one long run</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C8125A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>One dead LED meant desoldering half the display</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C8125A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Slow to assemble, hard to extend</span></li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--d: .1s;">
+        <span class="tag" style="color: #C8125A;">After</span>
+        <h3>Modular</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>A custom PCB in every node</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lighting re-routed so each LED connects on its own</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Open the top plate, unplug one LED, plug in a new one</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#00745F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Built to grow with more hexagons</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3D SCROLLY ============ -->
+<section class="scrolly" id="take-apart" aria-labelledby="ta-title">
+  <div class="stage">
+    <svg class="lattice fallback" data-cols="5" data-rows="3" aria-hidden="true"></svg>
+    <canvas class="gl" aria-label="3D model of the Hexagon wall. Scroll to take a node apart." role="img"></canvas>
+    <div class="hint">SCROLL TO TAKE IT APART · DRAG TO TURN IT</div>
+
+    <div class="panel">
+      <div class="stepline" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <span class="num">02 —</span>
+      <h2 id="ta-title" class="sr-only">Take a node apart</h2>
+      <div class="s on" data-step="0">
+        <h3>The wall, from my CAD</h3>
+        <p>This is the real model: 10 nodes and 24 LED channels, loaded from the wall's Onshape assembly. The edges light up in the order the search visits them, the same way the wall shows an algorithm.</p>
+      </div>
+      <div class="s" data-step="1">
+        <h3>Every node is a stack</h3>
+        <p>Each node is built from plates: a top plate, a middle plate, a bottom plate and a cover. They stack and come apart by hand, so assembling a node is quick.</p>
+      </div>
+      <div class="s" data-step="2">
+        <h3>A PCB in every node</h3>
+        <p>Inside each node sits its own custom PCB. The LED channels connect node to node through those boards, instead of running as one soldered chain.</p>
+      </div>
+      <div class="s" data-step="3">
+        <h3>One LED, one swap</h3>
+        <p>If an LED dies: open the top plate, disconnect that one LED and put a new one in. The rest of the wall doesn't get touched, and we're good to go.</p>
+      </div>
+    </div>
+
+    <div class="hud">
+      <button type="button" data-algo="bfs" aria-pressed="true">BFS</button>
+      <button type="button" data-algo="dfs" aria-pressed="false">DFS</button>
+      <button type="button" data-restart>New start node</button>
+      <span class="read" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPAIR STEPS ============ -->
+<section class="section">
+  <div class="bgword" data-xspeed="0.35" aria-hidden="true" style="left: -30%;">fix · fix · fix · fix</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">03 —</span>
+      <h2>Fixing a dead LED, <span class="hl">now</span></h2>
+      <p class="lead">What used to be an afternoon with a soldering iron is now three steps.</p>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><div class="n">1</div><h3>Open the top plate</h3><p>Lift the top plate off the node with the dead LED.</p></div>
+      <div class="card step reveal" style="--d: .08s;"><div class="n">2</div><h3>Unplug that LED</h3><p>Disconnect just that LED from the node's PCB. Nothing else.</p></div>
+      <div class="card step reveal" style="--d: .16s;"><div class="n">3</div><h3>Plug in a new one</h3><p>Put the new LED in, close the plate, and we're good to go.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I DID ============ -->
+<section class="section" style="background: var(--paper-2); border-block: 2.5px solid var(--ink);">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">04 —</span>
+        <h2>What I did</h2>
+      </div>
+      <div class="main reveal">
+        <ul style="margin: 0; padding-left: 22px; display: grid; gap: 12px;">
+          <li>Redesigned the node so it assembles from stacked plates instead of being wired in place.</li>
+          <li>Designed a custom PCB for each node, with two variants: a general node and a central node.</li>
+          <li>Re-routed the lighting so each LED connects on its own and can be replaced on its own.</li>
+          <li>Tested fits with a lot of printed test pieces: LED panels and lid clearances, until the plates snapped together right.</li>
+        </ul>
+        <p class="pull" style="margin-top: 14px;">Since then: a planner for building new walls.</p>
+        <p>I wrote <b>Hexagon-generator</b>, a web tool that reads the wall's Onshape model, works out the honeycomb layout and how the nodes join, and helps plan the wiring and the parts list. It shows everything in 3D, and it's where the model above comes from.</p>
+        <p><a class="btn" href="https://github.com/SanchakGarg/Hexagon-generator" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Hexagon-generator on GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIRCUITS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">05 —</span>
+      <h2>The <span class="hl">circuits</span></h2>
+      <p class="lead">Two boards I designed in KiCad: a general node for most of the wall and a central node. These are the real board files, in 3D.</p>
+    </div>
+    <figure class="pcbview reveal" data-pcb>
+      <canvas aria-label="3D render of the Hexagon node circuit board. Drag to turn it." role="img"></canvas>
+      <div class="pcb-modes" role="group" aria-label="Choose a board">
+        <button type="button" data-board="GeneralNode" aria-pressed="true">General node</button>
+        <button type="button" data-board="CentralNode" aria-pressed="false">Central node</button>
+      </div>
+      <p class="pcb-status" aria-live="polite">Loading the board…</p>
+      <figcaption>KiCad → 3D · drag to turn it</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">06 —</span>
+      <h2>Photos</h2>
+    </div>
+    <!-- TODO: replace each .slot with <figure class="figure"><img src="../assets/img/..." alt="..."><figcaption>...</figcaption></figure> -->
+    <div class="gallery">
+      <div class="slot reveal">The wall lit up mid-search<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .08s;">An open node with its PCB<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .16s;">The old hard-wired version<span>add photo</span></div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="vla.html" style="--c: #6F85FF;">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color: #17142E;">Next project · 02</span>
+      <h2>Teaching an arm with VLAs</h2>
+    </div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  </div>
+</a>
+<footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
+
+</main>
+
+<script src="../assets/data/hexwall-data.js?v=20261116"></script>
+<script src="../assets/js/site.js?v=20261116"></script>
+<script type="module" src="../assets/js/pcb-viewer.js?v=20261116"></script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = window.HEXWALL;
+const section = document.querySelector('.scrolly');
+const stage = section.querySelector('.stage');
+const canvas = section.querySelector('canvas.gl');
+const fallback = section.querySelector('.fallback');
+const readout = section.querySelector('.read');
+const steps = [...section.querySelectorAll('.panel .s')];
+const ticks = [...section.querySelectorAll('.stepline i')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { renderer = null; }
+
+if (renderer && DATA) {
+  fallback.style.display = 'none';
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#110E26');
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 500);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2550, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  scene.add(sun);
+
+  // 3-step toon ramp for the notebook look
+  const ramp = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]), 3, 1);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+
+  const loader = new STLLoader();
+  const b64 = s => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+  const geos = {};
+  for (const name in DATA.stl) { const g = loader.parse(b64(DATA.stl[name])); g.computeVertexNormals(); g.computeBoundingBox(); geos[name] = g; }
+
+  const COLORS = { top_plate: '#F7F5FF', middle_plate: '#FF3D7F', bottom_plate: '#5B74FF', bottom_plate_cover: '#FFD23F' };
+  const byType = {};
+  DATA.parts.forEach(p => { (byType[p.mesh] = byType[p.mesh] || []).push(new THREE.Matrix4().fromArray(p.m)); });
+
+  // overall bounds + per-type centres
+  const all = new THREE.Box3(), typeCenter = {}, centers = {};
+  for (const t in byType) {
+    const c = new THREE.Vector3(); centers[t] = [];
+    byType[t].forEach(M => {
+      const b = geos[t].boundingBox.clone().applyMatrix4(M); all.union(b);
+      const cc = b.getCenter(new THREE.Vector3()); centers[t].push(cc); c.add(cc);
+    });
+    typeCenter[t] = c.divideScalar(byType[t].length);
+  }
+  const size = all.getSize(new THREE.Vector3()), mid = all.getCenter(new THREE.Vector3());
+  const dims = [size.x, size.y, size.z];
+  const upIdx = dims.indexOf(Math.min(...dims));
+  const axes = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+  const sideIdx = [0, 1, 2].filter(i => i !== upIdx).sort((a, b) => dims[b] - dims[a]);
+  const topSign = typeCenter.top_plate ? Math.sign(typeCenter.top_plate.getComponent(upIdx) - mid.getComponent(upIdx)) || 1 : 1;
+  const face = new URLSearchParams(location.search).get('face') === 'top' ? 1 : -1; // default: the bottom-plate face
+  const UP = axes[upIdx].clone().multiplyScalar(face * topSign);
+  const span = Math.max(dims[sideIdx[0]], dims[sideIdx[1]]);
+
+  const root = new THREE.Group();
+  const scale = 10 / span;
+  root.scale.setScalar(scale);
+  root.position.copy(mid).multiplyScalar(-scale);
+  scene.add(root);
+
+  // order part types bottom → top so the explode pulls them apart in the right direction
+  const order = Object.keys(byType).sort((a, b) => typeCenter[a].dot(UP) - typeCenter[b].dot(UP));
+  const groups = {}, spacing = span * 0.05;
+
+  let led = null, halo = null;
+  for (const t of order) {
+    const g = new THREE.Group(); groups[t] = g; root.add(g);
+    const list = byType[t];
+    if (t === 'led_channel') {
+      led = new THREE.InstancedMesh(geos[t], new THREE.MeshBasicMaterial({ color: 0xffffff }), list.length);
+      // a fatter, additive copy of each channel fakes the glow
+      const hg = geos[t].clone(); const bb = hg.boundingBox, bs = bb.getSize(new THREE.Vector3()), bc = bb.getCenter(new THREE.Vector3());
+      const long = [bs.x, bs.y, bs.z].indexOf(Math.max(bs.x, bs.y, bs.z));
+      const s = [2.6, 2.6, 2.6]; s[long] = 1.04;
+      hg.translate(-bc.x, -bc.y, -bc.z); hg.scale(s[0], s[1], s[2]); hg.translate(bc.x, bc.y, bc.z);
+      halo = new THREE.InstancedMesh(hg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }), list.length);
+      list.forEach((M, i) => { led.setMatrixAt(i, M); halo.setMatrixAt(i, M); led.setColorAt(i, new THREE.Color('#3A3470')); halo.setColorAt(i, new THREE.Color(0, 0, 0)); });
+      g.add(led); g.add(halo);
+    } else {
+      const mat = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: ramp });
+      const im = new THREE.InstancedMesh(geos[t], mat, list.length);
+      list.forEach((M, i) => { im.setMatrixAt(i, M); im.setColorAt(i, new THREE.Color(COLORS[t] || '#ffffff')); });
+      g.add(im); g.userData.mesh = im;
+      const edges = new THREE.EdgesGeometry(geos[t], 28), lineMat = new THREE.LineBasicMaterial({ color: 0x17142e });
+      list.forEach(M => { const l = new THREE.LineSegments(edges, lineMat); l.matrixAutoUpdate = false; l.matrix.copy(M); g.add(l); });
+    }
+  }
+
+  // ---- graph: nodes = top plates, edges = LED channels joining their two nearest nodes
+  const nodes = centers.top_plate || [];
+  const chan = (centers.led_channel || []).map(c => {
+    const d = nodes.map((n, i) => [c.distanceTo(n), i]).sort((a, b) => a[0] - b[0]);
+    return d.length > 1 && d[1][0] < d[0][0] * 1.5 ? { a: d[0][1], b: d[1][1] } : { a: d[0] ? d[0][1] : 0, b: -1 };
+  });
+  const adj = nodes.map(() => new Set());
+  chan.forEach(c => { if (c.b >= 0) { adj[c.a].add(c.b); adj[c.b].add(c.a); } });
+
+  const PAL = ['#FFD23F', '#FF3D7F', '#00C2A0', '#5B74FF', '#FF7A1A', '#B49BFF'].map(c => new THREE.Color(c));
+  // the plate type nearest the camera is the one that lights up as the search visits each node
+  const frontType = order.filter(t => t !== 'led_channel').pop();
+  const frontIdx = nodes.map(n => { let best = 0, bd = Infinity; (centers[frontType] || []).forEach((c, k) => { const d = c.clone().sub(n).projectOnPlane(UP).lengthSq(); if (d < bd) { bd = d; best = k; } }); return best; });
+  const DIM = new THREE.Color('#3A3470'), NODE = new THREE.Color(COLORS[frontType] || '#F7F5FF'), NODE_LIT = new THREE.Color('#FFE58A');
+  const STEP = 0.55;
+  let algo = 'bfs', start = 0, tNode = [], tChan = [], depthOf = [], runStart = 0, runEnd = 0, hue = 0;
+
+  function plan() {
+    const n = nodes.length; tNode = new Array(n).fill(Infinity); depthOf = new Array(n).fill(0);
+    const parent = new Array(n).fill(-1);
+    if (algo === 'bfs') {
+      const q = [start]; tNode[start] = 0;
+      while (q.length) { const u = q.shift(); for (const w of adj[u]) if (tNode[w] === Infinity) { depthOf[w] = depthOf[u] + 1; tNode[w] = depthOf[w] * STEP; parent[w] = u; q.push(w); } }
+    } else {
+      let k = 0; const seen = new Set();
+      (function dfs(u, d) { seen.add(u); tNode[u] = k++ * STEP; depthOf[u] = d; for (const w of [...adj[u]].sort((a, b) => a - b)) if (!seen.has(w)) { parent[w] = u; dfs(w, d + 1); } })(start, 0);
+    }
+    tNode = tNode.map(t => (t === Infinity ? 0 : t));
+    tChan = chan.map(c => {
+      if (c.b < 0) return tNode[c.a] + STEP * 0.4;
+      const tree = parent[c.a] === c.b || parent[c.b] === c.a;
+      return tree ? Math.max(tNode[c.a], tNode[c.b]) - STEP * 0.5 : Math.max(tNode[c.a], tNode[c.b]) + STEP * 0.2;
+    });
+    runStart = performance.now() / 1000; runEnd = Math.max(...tChan, ...tNode) + 2.8;
+    hue = (hue + 1) % PAL.length;
+  }
+  function restart(random) { if (random && nodes.length > 1) { let s; do { s = Math.floor(Math.random() * nodes.length); } while (s === start); start = s; } plan(); }
+  restart(false);
+
+  section.querySelectorAll('[data-algo]').forEach(b => b.addEventListener('click', () => {
+    algo = b.dataset.algo;
+    section.querySelectorAll('[data-algo]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    restart(false);
+  }));
+  section.querySelector('[data-restart]').addEventListener('click', () => restart(true));
+
+  // ---- camera + controls
+  const controls = new OrbitControls(camera, canvas);
+  camera.up.copy(UP);
+  const side = axes[sideIdx[1]].clone();
+  camera.position.copy(UP.clone().multiplyScalar(17).add(side.multiplyScalar(-8.5)));
+  controls.target.set(0, 0, 0);
+  controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true;
+  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.7;
+  controls.minPolarAngle = 0.15; controls.maxPolarAngle = 1.35;
+  canvas.style.touchAction = 'pan-y';
+  if (matchMedia('(pointer: coarse)').matches) controls.enabled = false;
+  controls.update();
+  sun.position.copy(camera.position).add(new THREE.Vector3(3, 6, 2));
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight, wide = w > 980;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const sx = wide ? Math.min(240, w * 0.17) : 0, sy = wide ? 0 : h * 0.16;
+    camera.setViewOffset(w + sx * 2, h + sy * 2, sx * 2, sy * 2, w, h);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---- scroll → step + explode
+  let explode = 0, lift = 0, stepIdx = 0;
+  function progress() { const r = section.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); }
+  function setStep(i) {
+    if (i === stepIdx) return; stepIdx = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    ticks.forEach((t, k) => t.classList.toggle('on', k <= i));
+  }
+
+  const tmpM = new THREE.Matrix4(), col = new THREE.Color(), SWAP = 0;
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(section);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const p = progress();
+    setStep(Math.min(3, Math.floor(p * 4.0001)));
+    const eT = Math.min(1, Math.max(0, (p - 0.18) / 0.4)), lT = p > 0.75 ? 1 : 0;
+    explode += (eT - explode) * 0.08; lift += (lT - lift) * 0.08;
+    order.forEach((t, i) => groups[t].position.copy(UP).multiplyScalar((i - (order.length - 1) / 2) * spacing * 1.1 * explode));
+
+    const now = performance.now() / 1000; let t = now - runStart;
+    if (t > runEnd) { restart(true); t = 0; }
+    const fade = t > runEnd - 0.9 ? Math.max(0, (runEnd - t) / 0.9) : 1;
+    let visited = 0;
+    if (led) {
+      chan.forEach((c, i) => {
+        const k = reduce ? 1 : Math.min(1, Math.max(0, (t - tChan[i]) / 0.3)) * fade;
+        const base = PAL[(hue + Math.floor((c.b >= 0 ? Math.min(depthOf[c.a], depthOf[c.b]) : depthOf[c.a]) / 1)) % PAL.length];
+        const swap = i === SWAP && lift > 0.02;
+        col.copy(DIM).lerp(swap ? PAL[1] : base, swap ? 1 : k);
+        led.setColorAt(i, col);
+        halo.setColorAt(i, col.clone().multiplyScalar(swap ? 0.9 : k));
+        if (i === SWAP) {
+          tmpM.makeTranslation(UP.x * spacing * 3.5 * lift, UP.y * spacing * 3.5 * lift, UP.z * spacing * 3.5 * lift).multiply(byType.led_channel[i]);
+          led.setMatrixAt(i, tmpM); halo.setMatrixAt(i, tmpM);
+          led.instanceMatrix.needsUpdate = halo.instanceMatrix.needsUpdate = true;
+        }
+      });
+      led.instanceColor.needsUpdate = halo.instanceColor.needsUpdate = true;
+    }
+    const plates = groups[frontType] && groups[frontType].userData.mesh;
+    if (plates) {
+      nodes.forEach((_, i) => {
+        const lit = reduce || t >= tNode[i];
+        if (lit) visited++;
+        col.copy(NODE).lerp(NODE_LIT, lit ? fade : 0);
+        if (i === start && !reduce) col.set('#FF8FB3');
+        plates.setColorAt(frontIdx[i], col);
+      });
+      plates.instanceColor.needsUpdate = true;
+    }
+    readout.textContent = `${algo.toUpperCase()} · start node ${start + 1} · visited ${visited}/${nodes.length}`;
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  tick();
+}
+</script>
+</body>
+</html>

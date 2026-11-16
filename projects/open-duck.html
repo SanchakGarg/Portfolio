@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Duck Mini · Sanchak Garg</title>
+  <meta name="description" content="Building the open-source Open Duck Mini bipedal robot with a friend, then training it to walk.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='10' x2='22' y2='4' stroke='%2317142E' stroke-width='3'/%3E%3Ccircle cx='22' cy='4' r='3.5' fill='%23FF3D7F'/%3E%3Crect x='4' y='10' width='36' height='32' rx='9' fill='%23FFD23F' stroke='%2317142E' stroke-width='3'/%3E%3Crect x='9' y='16' width='26' height='14' rx='6' fill='%2317142E'/%3E%3Ccircle cx='17' cy='23' r='3' fill='%2300C2A0'/%3E%3Ccircle cx='27' cy='23' r='3' fill='%2300C2A0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body style="--accent: #FFD23F;">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 24)"><line x1="22" y1="10" x2="22" y2="4" stroke="#17142E" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="22" cy="4" r="3.2" fill="#FF3D7F" stroke="#17142E" stroke-width="2"/><rect x="5" y="10" width="34" height="30" rx="9" fill="#FFD23F" stroke="#17142E" stroke-width="2.5"/><rect x="10" y="16" width="24" height="13" rx="6" fill="#17142E"/><g class="eyes"><circle cx="17" cy="22.5" r="2.8" fill="#00C2A0"/><circle cx="27" cy="22.5" r="2.8" fill="#00C2A0"/></g><path d="M17.5 34 q4.5 3 9 0" fill="none" stroke="#17142E" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+      <span>Sanchak Garg</span>
+    </a>
+    <ul>
+      <li><a class="link" href="../index.html#about">About</a></li>
+      <li><a class="link" href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a class="link" href="../index.html#experience">Experience</a></li>
+      <li><a class="link" href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="p-hero" data-mouse-root>
+  <div class="bgword" data-xspeed="-0.4" aria-hidden="true" style="top: auto; bottom: -30px; -webkit-text-stroke-color: rgba(23,20,46,.1);">waddle · waddle</div>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
+      <span class="tag" style="color: #17142E;">Project 03 / 06</span>
+    </div>
+    <div class="p-grid">
+      <div>
+        <span class="tag" style="color: #17142E;">Side project · built with a friend</span>
+        <h1 style="margin-top: 14px;">Open Duck <span class="marker" style="color: #FF7A1A; -webkit-text-stroke: 2px #17142E;">Mini</span></h1>
+        <p class="lead">An open-source, 3D-printed bipedal robot. A friend and I are building one for fun. Once it's standing, we want to dig into the models behind it and train it to walk ourselves.</p>
+      </div>
+      <div class="p-art">
+        <figure class="duck3d" data-duck>
+          <p class="duck-fallback">Loading the 3D model of the Open Duck Mini…</p>
+          <canvas aria-label="3D model of the Open Duck Mini v2, the robot we're building. Drag to turn it." role="img"></canvas>
+          <div class="duck-modes" role="group" aria-label="Make the duck move">
+            <button type="button" data-mode="idle" aria-pressed="true">Idle</button>
+            <button type="button" data-mode="waddle" aria-pressed="false">Waddle</button>
+            <button type="button" data-mode="look" aria-pressed="false">Look around</button>
+          </div>
+          <figcaption>Open Duck Mini v2 · model by <a href="https://github.com/apirrone/Open_Duck_Mini" target="_blank" rel="noopener">Antoine Pirrone &amp; contributors</a></figcaption>
+        </figure>
+        <div style="position: absolute; top: 2%; left: -2%; z-index: 3;" data-mouse="22" data-speed="-0.15">
+          <div class="sticker" style="position: relative; transform: rotate(-5deg);">the one we're<br>building ↓</div>
+        </div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>Team</dt><dd>Me and a friend</dd></div>
+      <div><dt>Robot</dt><dd>Open-source biped</dd></div>
+      <div><dt>Status</dt><dd>Building</dd></div>
+      <div><dt>Next</dt><dd>Train it to walk</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ WHY ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">01 —</span>
+        <h2>Why a duck?</h2>
+      </div>
+      <div class="main reveal">
+        <p>Walking on two legs is hard, which is exactly what makes it fun. Open Duck Mini is fully open source: the CAD, the printed parts, the runtime that runs on the robot and the code that trains it to walk are all public.</p>
+        <p class="pull">We're building it from scratch so we understand every layer, from the servos up to the walking policy.</p>
+        <p>It's a project we do for fun, outside of coursework. That also means we get to be curious about it: take the model apart, see what it's learned, and try our own ideas once the hardware works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATUS ============ -->
+<section class="section" style="background: var(--paper-2); border-block: 2.5px solid var(--ink);">
+  <div class="bgword" data-xspeed="0.3" aria-hidden="true" style="left: -30%;">build · train · walk</div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">02 —</span>
+      <h2>How far along we are</h2>
+    </div>
+    <div class="status reveal">
+      <div class="s cur"><span class="b" aria-hidden="true"></span><h3>Build the duck</h3><p>Print the parts, wire the servos, put it together.</p></div>
+      <div class="s todo"><span class="b" aria-hidden="true"></span><h3>Bring it up</h3><p>Get every joint and sensor talking to the runtime.</p></div>
+      <div class="s todo"><span class="b" aria-hidden="true"></span><h3>Train in sim</h3><p>Learn a walking policy in MuJoCo.</p></div>
+      <div class="s todo"><span class="b" aria-hidden="true"></span><h3>Walk for real</h3><p>Move the policy from simulation to the robot.</p></div>
+      <div class="s todo"><span class="b" aria-hidden="true"></span><h3>Our own experiments</h3><p>Change things and see what happens.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE WANT TO LEARN ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">03 —</span>
+      <h2>What we want to <span class="hl hl-pink">learn</span></h2>
+    </div>
+    <div class="roadmap">
+      <div class="card phase reveal" style="--r: -1deg;">
+        <span class="when" style="--c: #FFD23F;">Explore</span>
+        <h3>How it learns to walk</h3>
+        <p>Read through the models and the training setup, and understand what the policy actually sees and controls.</p>
+      </div>
+      <div class="card phase reveal" style="--d: .08s;">
+        <span class="when" style="--c: #FF8FB3;">Train</span>
+        <h3>Train our own</h3>
+        <p>Once the hardware works, retrain the walking policy ourselves instead of just running someone else's.</p>
+      </div>
+      <div class="card phase reveal" style="--r: 1deg; --d: .16s;">
+        <span class="when" style="--c: #7FE3CF;">Sim → real</span>
+        <h3>Find what breaks</h3>
+        <p>See what goes wrong when a policy trained in simulation meets a real, slightly wobbly duck, and fix it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">04 —</span>
+      <h2>Build log</h2>
+    </div>
+    <!-- TODO: replace each .slot with a <figure class="figure"> holding your photo -->
+    <div class="gallery">
+      <div class="slot reveal">Printed parts laid out<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .08s;">Mid-assembly<span>add photo</span></div>
+      <div class="slot reveal" style="--d: .16s;">First steps<span>coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="card credits reveal">
+      <span class="tag" style="color: #17142E;">Credits</span>
+      <h2>Built on Open Duck Mini</h2>
+      <p>Open Duck Mini is an open-source project by <b>Antoine Pirrone</b> and its contributors: the CAD, printed parts, robot description and walking code all come from them. The 3D model on this page is their Open Duck Mini v2, simplified to load in a browser. We're building our own copy and learning from it.</p>
+      <div class="credit-links">
+        <a class="btn" href="https://github.com/apirrone/Open_Duck_Mini" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          apirrone/Open_Duck_Mini</a>
+        <a class="btn ghost" href="../assets/models/open-duck-mini-v2/robot.urdf" download>Robot URDF (v2)</a>
+        <a class="btn ghost" href="../assets/models/open-duck-mini-v2/LICENSE">Apache-2.0 licence</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="ugv.html" style="--c: #00C2A0;">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color: #17142E;">Next project · 04</span>
+      <h2>vSLAM + UWB ground robot</h2>
+    </div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  </div>
+</a>
+<footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
+
+</main>
+<script src="../assets/data/duck-data.js?v=20261116"></script>
+<script src="../assets/js/site.js?v=20261116"></script>
+<script type="module" src="../assets/js/duck-viewer.js?v=20261116"></script>
+</body>
+</html>
