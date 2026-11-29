@@ -13,10 +13,13 @@
   <script>document.documentElement.classList.add('js');</script>
   <script type="importmap">
     { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     } }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="../assets/js/mesh-data.js">
 </head>
 <body style="--accent: #FFD23F;">
 <a class="skip" href="#main">Skip to content</a>
@@ -184,8 +187,8 @@
 <footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
 
 </main>
-<script src="../assets/data/duck-data.js?v=20261116"></script>
+<script src="../assets/data/duck-data.js?v=20261119"></script>
 <script src="../assets/js/site.js?v=20261116"></script>
-<script type="module" src="../assets/js/duck-viewer.js?v=20261116"></script>
+<script type="module" src="../assets/js/duck-viewer.js?v=20261119"></script>
 </body>
 </html>

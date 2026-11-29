@@ -45,17 +45,25 @@ function start() {
     controls.update();
   }
 
+  // GLBs are pre-merged and quantised by tools/optimize_pcb.py (KHR_mesh_quantization, read natively by GLTFLoader)
+  const pending = {};
+  const fetchBoard = name => pending[name] || (pending[name] = new Promise((ok, fail) => loader.load(`../assets/models/circuits/${name}.glb`, gltf => {
+    const obj = new THREE.Group(); obj.add(gltf.scene);
+    ok(cache[name] = obj);
+  }, undefined, fail)));
+  const selected = () => root.querySelector('[data-board][aria-pressed="true"]').dataset.board;
+
   function show(name) {
     root.querySelectorAll('[data-board]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.board === name)));
-    if (current) scene.remove(current);
-    if (cache[name]) { current = cache[name]; scene.add(current); frame(current); return; }
+    if (current) { scene.remove(current); current = null; }
+    if (cache[name]) { current = cache[name]; scene.add(current); frame(current); status.hidden = true; return; }
     status.textContent = 'Loading the board…'; status.hidden = false;
-    loader.load(`../assets/models/circuits/${name}.glb`, gltf => {
-      const obj = new THREE.Group(); obj.add(gltf.scene);
-      cache[name] = obj;
-      if ([...root.querySelectorAll('[data-board]')].find(b => b.dataset.board === name).getAttribute('aria-pressed') !== 'true') return;
+    fetchBoard(name).then(obj => {
+      if (selected() !== name) return;
       current = obj; scene.add(obj); frame(obj); status.hidden = true;
-    }, undefined, () => { status.textContent = 'Could not load the board (open the site over http:// to see it).'; });
+      // warm the other board so switching is instant
+      root.querySelectorAll('[data-board]').forEach(b => { if (!cache[b.dataset.board]) fetchBoard(b.dataset.board).catch(() => {}); });
+    }, () => { delete pending[name]; if (selected() === name) status.textContent = 'Could not load the board (open the site over http:// to see it).'; });
   }
   root.querySelectorAll('[data-board]').forEach(b => b.addEventListener('click', () => show(b.dataset.board)));
 

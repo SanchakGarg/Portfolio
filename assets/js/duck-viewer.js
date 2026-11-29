@@ -3,6 +3,7 @@
    bundled into assets/data/duck-data.js by tools/build_duck.py. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { decodeMesh, whenIdle } from './mesh-data.js';
 
 const DATA = window.DUCK;
 const root = document.querySelector('[data-duck]');
@@ -30,23 +31,17 @@ if (renderer) {
   const ramp = new THREE.DataTexture(new Uint8Array([95, 95, 95, 255, 180, 180, 180, 255, 255, 255, 255, 255]), 3, 1);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
 
-  const bytes = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
   const geoCache = {};
   function geometry(name) {
     if (geoCache[name]) return geoCache[name];
-    const m = DATA.meshes[name];
-    const q = new Uint16Array(bytes(m.v)), pos = new Float32Array(q.length);
-    for (let i = 0; i < q.length; i++) pos[i] = m.lo[i % 3] + (q[i] / 65535) * m.sp[i % 3];
-    const idx = m.w === 2 ? new Uint16Array(bytes(m.i)) : new Uint32Array(bytes(m.i));
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const g = decodeMesh(DATA.meshes[name]);
     g.computeVertexNormals();
-    const edges = new THREE.EdgesGeometry(g, 35);
-    return (geoCache[name] = { g, edges });
+    return (geoCache[name] = g);
   }
 
   const lineMat = new THREE.LineBasicMaterial({ color: 0x17142e });
+  // ink outlines are the slow part (EdgesGeometry over ~85k triangles), so they're added after the first frames
+  const outlined = [];
   const mats = {};
   const material = c => {
     const k = c.join(',');
@@ -61,11 +56,10 @@ if (renderer) {
     g.quaternion.set(b.q[1], b.q[2], b.q[3], b.q[0]);
     if (b.j) joints[b.j.n] = { g, base: g.quaternion.clone(), axis: new THREE.Vector3().fromArray(b.j.a).normalize(), angle: 0, target: 0 };
     b.g.forEach(geo => {
-      const { g: gg, edges } = geometry(geo.m);
-      const mesh = new THREE.Mesh(gg, material(geo.c));
+      const mesh = new THREE.Mesh(geometry(geo.m), material(geo.c));
       mesh.position.fromArray(geo.p);
       mesh.quaternion.set(geo.q[1], geo.q[2], geo.q[3], geo.q[0]);
-      mesh.add(new THREE.LineSegments(edges, lineMat));
+      outlined.push({ mesh, name: geo.m });
       g.add(mesh);
     });
     b.c.forEach(c => build(c, g));
@@ -75,6 +69,10 @@ if (renderer) {
   const duck = new THREE.Group();
   const trunk = build(DATA.tree, duck);
   scene.add(duck);
+  const edgeCache = {};
+  whenIdle(outlined, ({ mesh, name }) => {
+    mesh.add(new THREE.LineSegments(edgeCache[name] || (edgeCache[name] = new THREE.EdgesGeometry(mesh.geometry, 35)), lineMat));
+  });
 
   // centre the duck and sit it on a ground shadow
   const box = new THREE.Box3().setFromObject(duck), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
