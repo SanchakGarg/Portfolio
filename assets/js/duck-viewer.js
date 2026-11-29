@@ -116,7 +116,9 @@ if (renderer) {
       set('left_hip_roll', 0.12 * a); set('right_hip_roll', 0.12 * a);
       const legs = { left: a, right: -a };
       for (const s in legs) {
-        const ph = legs[s], lift = Math.max(0, -Math.cos(w + (s === 'left' ? 0 : Math.PI)));
+        // a foot lifts while its hip swings forward (hip pitch rising) and is planted while it swings back,
+        // so the stride reads as walking forward
+        const ph = legs[s], lift = Math.max(0, Math.cos(w + (s === 'left' ? 0 : Math.PI)));
         set(s + '_hip_pitch', 0.22 + 0.32 * ph + 0.18 * lift);
         set(s + '_knee', -0.44 - 0.55 * lift);
         set(s + '_ankle', 0.22 - 0.32 * ph + 0.37 * lift);
