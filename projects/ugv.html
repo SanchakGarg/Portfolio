@@ -9,8 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261201">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
 </head>
 <body style="--accent: #00C2A0;">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +52,7 @@
     <div class="p-grid">
       <div>
         <span class="tag" style="color: #17142E;">Embedded Systems course · Ashoka University</span>
-        <h1 style="margin-top: 14px;">A robot that finds its <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">own way</span></h1>
+        <h1 style="margin-top: 14px;">A rover that finds its <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">own way</span></h1>
         <p class="lead">For our Embedded Systems course, we're building a ground robot that maps the room with visual SLAM and knows where it is from its own UWB network, so it can get around without anyone driving it.</p>
       </div>
       <div class="p-art" aria-hidden="true">
@@ -77,7 +87,7 @@
       <div><dt>Course</dt><dd>Embedded Systems</dd></div>
       <div><dt>Goal</dt><dd>Navigate on its own</dd></div>
       <div><dt>Localisation</dt><dd>vSLAM + UWB</dd></div>
-      <div><dt>UWB network</dt><dd>Sarthak Rathi</dd></div>
+      <div><dt>Controller</dt><dd>Custom ESP32-S3 PCB</dd></div>
     </dl>
   </div>
 </header>
@@ -181,20 +191,45 @@
     <div class="prose">
       <div class="side reveal">
         <span class="num">03 —</span>
-        <h2>Who's building what</h2>
+        <h2>How it fits together</h2>
       </div>
       <div class="main">
         <div class="card reveal" style="--r: -.6deg;">
-          <span class="tag">The robot</span>
-          <h3 style="font-size: 26px; margin: 6px 0 8px;">UGV, vSLAM and navigation</h3>
-          <p class="muted">Getting the ground robot running on visual SLAM and driving itself around.</p>
+          <span class="tag">On the robot</span>
+          <h3 style="font-size: 26px; margin: 6px 0 8px;">Controller, vSLAM and navigation</h3>
+          <p class="muted">My part: the ESP32-S3 controller board below, and getting the robot to map the room with visual SLAM and drive itself around.</p>
         </div>
         <div class="card reveal" style="--r: .6deg; --d: .08s; background: #EDFBF7;">
-          <span class="tag">The network</span>
-          <h3 style="font-size: 26px; margin: 6px 0 8px;">UWB network · Sarthak Rathi</h3>
-          <p class="muted">Sarthak, my peer in the Embedded Systems lab, is building the UWB network the robot uses to find itself.</p>
+          <span class="tag">Around the room</span>
+          <h3 style="font-size: 26px; margin: 6px 0 8px;">UWB anchors</h3>
+          <p class="muted">Fixed anchors the robot ranges against to work out where it is. The UWB anchor network is built by my lab partner, Sarthak Rathi.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTROLLER PCB ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">04 —</span>
+      <h2>The <span class="hl hl-mint">controller</span></h2>
+      <p class="lead">A board I designed in KiCad to run the robot: an ESP32-S3 driving four BTS7960 motor drivers, with a BNO055 IMU, an INA226 power monitor and an I2C/CAN expansion port. It's single-sided, made to be laser-etched in-house.</p>
+    </div>
+    <figure class="pcbview reveal" data-pcb>
+      <canvas aria-label="3D render of the UGV controller board. Drag to turn it." role="img"></canvas>
+      <div class="pcb-modes" role="group" aria-label="Choose a board">
+        <button type="button" data-board="UGV_Controller_Glyph" aria-pressed="true">Glyph S3 · 100 × 70 mm</button>
+        <button type="button" data-board="UGV_Controller_DevKitC" aria-pressed="false">DevKitC · 125 × 70 mm</button>
+      </div>
+      <p class="pcb-status" aria-live="polite">Loading the board…</p>
+      <figcaption>KiCad → 3D · drag to turn it</figcaption>
+    </figure>
+    <div class="credit-links reveal" style="margin-top: 26px;">
+      <a class="btn" href="https://github.com/SanchakGarg/UGV" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        SanchakGarg/UGV on GitHub</a>
     </div>
   </div>
 </section>
@@ -203,7 +238,7 @@
 <section class="section" style="padding-top: 0;">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="num">04 —</span>
+      <span class="num">05 —</span>
       <h2>The design</h2>
     </div>
     <div class="gallery two">
@@ -225,7 +260,7 @@
   <div class="wrap">
     <div>
       <span class="tag" style="color: #17142E;">Next project · 05</span>
-      <h2>Wheelo</h2>
+      <h2>Wheelo: balancing on spinning flywheels</h2>
     </div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
   </div>
@@ -233,6 +268,7 @@
 <footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
 
 </main>
-<script src="../assets/js/site.js?v=20261130"></script>
+<script src="../assets/js/site.js?v=20261201"></script>
+<script type="module" src="../assets/js/pcb-viewer.js?v=20261201"></script>
 </body>
 </html>

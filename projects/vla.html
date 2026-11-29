@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261201">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body style="--accent: #6F85FF;">
@@ -43,7 +43,7 @@
       <div>
         <span class="tag" style="color: #17142E;">Undergrad thesis · Physical AI</span>
         <h1 style="margin-top: 14px;">Teaching an arm with <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">words</span></h1>
-        <p class="lead">My fourth-year thesis is on vision-language-action (VLA) models: robot policies that look through a camera, read an instruction and move the arm. I set up an SO-101 arm to test them on. This semester I'm training it on real tasks. Next, I want to find out how to make these models hold up in situations they weren't trained for.</p>
+        <p class="lead">My fourth-year thesis is on vision-language-action (VLA) models: robot policies that look through a camera, read an instruction and move the arm. I set up an SO-101 arm to test them on. This semester I've been training it on real tasks. Next, I'm exploring how to give small, low-cost VLA models some physical reasoning, so they know a tall cup can tip before they knock it over.</p>
       </div>
       <div class="p-art" aria-hidden="true">
         <div class="ill" data-speed="0.08" data-mouse="-10">
@@ -81,10 +81,10 @@
       </div>
     </div>
     <dl class="meta">
-      <div><dt>My role</dt><dd>Thesis researcher</dd></div>
+      <div><dt>My role</dt><dd>Undergraduate researcher</dd></div>
       <div><dt>Where</dt><dd>Ashoka University</dd></div>
       <div><dt>When</dt><dd>4th year, ongoing</dd></div>
-      <div><dt>Stack</dt><dd>LeRobot, MuJoCo, Slurm</dd></div>
+      <div><dt>Built with</dt><dd>PyTorch, LeRobot, MuJoCo</dd></div>
     </dl>
   </div>
 </header>
@@ -120,15 +120,20 @@
         <p class="muted">A real arm for testing, and a simulated twin so I can record and evaluate fast.</p>
       </div>
       <div class="main">
+        <figure class="figure reveal" style="--r: -.6deg;">
+          <a class="zoom" href="../assets/img/vla/real-desk.jpg"><img src="../assets/img/vla/real-desk.jpg" alt="Two white SO-101 arms on a lab desk, with a cutting mat, a mug, a blue pen and a small black tray between them" width="1600" height="1200" loading="lazy" style="aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%;"></a>
+          <figcaption>The real setup: a leader arm I move by hand, and the follower SO-101 that copies it.</figcaption>
+        </figure>
         <figure class="figure reveal" style="--r: .8deg;">
           <img src="../assets/img/vla/sim-desk.png" alt="Simulated SO-101 arm in yellow on a grey desk with pens, cups, crumpled paper, a blue tray and a bin" width="1400" height="900" loading="lazy">
           <figcaption>My MuJoCo desk scene: the SO-101 with pens, erasers, crumpled paper, a tray and a bin. Desk layouts are generated, so I can test on ones the robot has never seen.</figcaption>
         </figure>
         <ul class="reveal" style="margin: 10px 0 0; padding-left: 22px; display: grid; gap: 12px;">
+          <li>A <b>leader–follower</b> pair of SO-101 arms: I move the leader by hand and the follower copies it, recorded with <b>LeRobot</b> at 30 frames a second from a front camera and a wrist camera.</li>
           <li>Set up the <b>SO-101</b> arm for testing, with my own forward kinematics and closed-form inverse kinematics.</li>
-          <li>Three desk tasks: <b>pens → pen stand</b>, <b>erasers → eraser box</b>, <b>crumpled paper → bin</b>.</li>
-          <li>100 scripted demonstrations per task, recorded as LeRobot datasets.</li>
-          <li><b>ACT</b> as a baseline, then VLAs: <b>SmolVLA</b> across all three tasks, <b>SpatialVLA</b> with a LoRA fine-tune, and <b>π0.5</b>, trained on a Slurm GPU cluster.</li>
+          <li>In simulation, three desk tasks: <b>pens → pen stand</b>, <b>erasers → eraser box</b>, <b>crumpled paper → bin</b>, with 100 scripted demonstrations each, recorded as LeRobot datasets.</li>
+          <li><b>ACT</b> (~52M parameters) as a baseline, then VLAs: <b>SmolVLA</b> (~450M), <b>SpatialVLA</b> with a LoRA fine-tune, and <b>π0.5</b> (~3B), all trained on a GPU cluster.</li>
+          <li>On the real arm, SmolVLA finished the task about <b>70%</b> of the time when trained on one task, against <b>35–40%</b> when trained on several.</li>
           <li>Evaluation on fresh desk layouts the demos never used.</li>
         </ul>
       </div>
@@ -156,9 +161,9 @@
       </div>
       <div class="card phase reveal" style="--r: 1deg; --d: .16s;">
         <span class="when" style="--c: #8FA0FF;">Next two semesters · thesis</span>
-        <h3>Make it generalise</h3>
-        <p>How can these models cope with situations they weren't trained for? I'm still narrowing the exact question. Directions I'm weighing:</p>
-        <ul><li>new objects</li><li>new desk layouts and clutter</li><li>new ways of phrasing the instruction</li></ul>
+        <h3>Give small VLAs some physics</h3>
+        <p>VLAs copy how my hand moved, not why it worked: they don't know an object is heavy or that a stack might tip. I'm exploring whether a qualitative physics reasoner can help. It looks at the scene first and gives a low-cost VLA simple hints, like "this cup is tall, so put it down slowly in the middle".</p>
+        <ul><li>tasks: stacking, placing, inserting and grasping</li><li>compared with the same VLA without the hints</li><li>measured on success rate, and on new objects, weights and positions</li></ul>
       </div>
     </div>
     <p class="pull reveal" style="margin-top: clamp(50px, 7vw, 80px); max-width: 30ch;">A robot that only works on the desk it learned on isn't much use. I want to know what it takes to make one work on yours.</p>
@@ -171,16 +176,6 @@
     <div class="section-head reveal">
       <span class="num">04 —</span>
       <h2>Photos and videos</h2>
-    </div>
-    <div class="gallery photos">
-      <figure class="figure wide reveal">
-        <a class="zoom" href="../assets/img/vla/real-desk.jpg"><img src="../assets/img/vla/real-desk.jpg" alt="Two white SO-101 arms on a lab desk, with a cutting mat, a mug, a blue pen and a small black tray between them" width="1600" height="1200" loading="lazy" style="object-position: 50% 62%;"></a>
-        <figcaption>The real desk: two SO-101 arms, a mug, a pen and a tray.</figcaption>
-      </figure>
-      <figure class="figure reveal" style="--d: .08s;">
-        <a class="zoom" href="../assets/img/vla/sim-desk-top.png"><img src="../assets/img/vla/sim-desk-top.png" alt="Top-down view of the simulated desk scene" width="1400" height="900" loading="lazy"></a>
-        <figcaption>The simulated desk from above.</figcaption>
-      </figure>
     </div>
     <div class="gallery clips">
       <figure class="figure reveal">
@@ -196,6 +191,12 @@
         <figcaption>Moving an orange tool across the mat.</figcaption>
       </figure>
     </div>
+    <div class="gallery photos">
+      <figure class="figure full reveal">
+        <a class="zoom" href="../assets/img/vla/sim-desk-top.png"><img src="../assets/img/vla/sim-desk-top.png" alt="Top-down view of the simulated desk scene" width="1400" height="900" loading="lazy"></a>
+        <figcaption>The simulated desk from above.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -203,7 +204,7 @@
   <div class="wrap">
     <div>
       <span class="tag" style="color: #17142E;">Next project · 03</span>
-      <h2>Open Duck Mini</h2>
+      <h2>Teaching a duck to walk</h2>
     </div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
   </div>
@@ -211,6 +212,6 @@
 <footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
 
 </main>
-<script src="../assets/js/site.js?v=20261130"></script>
+<script src="../assets/js/site.js?v=20261201"></script>
 </body>
 </html>
