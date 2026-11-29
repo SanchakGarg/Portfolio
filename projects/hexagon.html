@@ -327,7 +327,7 @@ if (renderer && DATA) {
   const axes = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
   const sideIdx = [0, 1, 2].filter(i => i !== upIdx).sort((a, b) => dims[b] - dims[a]);
   const topSign = typeCenter.top_plate ? Math.sign(typeCenter.top_plate.getComponent(upIdx) - mid.getComponent(upIdx)) || 1 : 1;
-  const face = new URLSearchParams(location.search).get('face') === 'back' ? -1 : 1; // default: the top-plate face, the wall's front
+  const face = new URLSearchParams(location.search).get('face') === 'top' ? 1 : -1; // default: the bottom-plate face, the side that faces the room
   const UP = axes[upIdx].clone().multiplyScalar(face * topSign);
   const span = Math.max(dims[sideIdx[0]], dims[sideIdx[1]]);
 
