@@ -161,6 +161,65 @@
   }
   [].slice.call(document.querySelectorAll('svg.lattice')).forEach(buildLattice);
 
+  /* ---------- photo lightbox: <a class="zoom" href="full.jpg"><img></a> (plain link without JS) ---------- */
+  var zooms = [].slice.call(document.querySelectorAll('a.zoom'));
+  if (zooms.length && typeof HTMLDialogElement === 'function') {
+    var box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.innerHTML = '<img alt=""><p></p><button type="button" aria-label="Close photo">×</button>';
+    document.body.appendChild(box);
+    var boxImg = box.querySelector('img'), boxCap = box.querySelector('p');
+    zooms.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        var img = a.querySelector('img'), cap = a.closest('figure') && a.closest('figure').querySelector('figcaption');
+        boxImg.src = a.href; boxImg.alt = img ? img.alt : '';
+        boxCap.textContent = cap ? cap.textContent : '';
+        boxCap.hidden = !cap;
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target !== boxImg) box.close(); });
+    box.addEventListener('close', function () { boxImg.removeAttribute('src'); });
+  }
+
+  /* ---------- clips: <video data-autoplay muted loop> plays only while on screen ---------- */
+  var clips = [].slice.call(document.querySelectorAll('video[data-autoplay]'));
+  if (clips.length && !reduce && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    clips.forEach(function (v) { vio.observe(v); });
+  }
+
+  /* ---------- YouTube: <a class="yt" data-yt="ID" href="watch?v=ID"> becomes the player on click ---------- */
+  [].slice.call(document.querySelectorAll('a.yt[data-yt]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.className = 'yt-frame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.getAttribute('data-yt')) + '?autoplay=1&rel=0&playsinline=1';
+      f.title = a.getAttribute('aria-label') || 'YouTube video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      a.parentNode.replaceChild(f, a);
+    });
+  });
+
+  /* ---------- lid slider: .lid-stage holding <input type="range"> sets --p ---------- */
+  [].slice.call(document.querySelectorAll('.lid-stage input[type="range"]')).forEach(function (input) {
+    var stage = input.closest('.lid-stage');
+    var set = function () { stage.style.setProperty('--p', input.value + '%'); };
+    input.addEventListener('input', set);
+    set();
+  });
+
   /* ---------- footer year ---------- */
   [].slice.call(document.querySelectorAll('[data-year]')).forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

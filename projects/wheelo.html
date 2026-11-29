@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wheelo · Sanchak Garg</title>
+  <meta name="description" content="Wheelo, an open-source balancing robot that stays upright with a scissored control moment gyroscope instead of its wheels.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cline x1='22' y1='10' x2='22' y2='4' stroke='%2317142E' stroke-width='3'/%3E%3Ccircle cx='22' cy='4' r='3.5' fill='%23FF3D7F'/%3E%3Crect x='4' y='10' width='36' height='32' rx='9' fill='%23FFD23F' stroke='%2317142E' stroke-width='3'/%3E%3Crect x='9' y='16' width='26' height='14' rx='6' fill='%2317142E'/%3E%3Ccircle cx='17' cy='23' r='3' fill='%2300C2A0'/%3E%3Ccircle cx='27' cy='23' r='3' fill='%2300C2A0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body style="--accent: #C5D38C;">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-6 22 24)"><line x1="22" y1="10" x2="22" y2="4" stroke="#17142E" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="22" cy="4" r="3.2" fill="#FF3D7F" stroke="#17142E" stroke-width="2"/><rect x="5" y="10" width="34" height="30" rx="9" fill="#FFD23F" stroke="#17142E" stroke-width="2.5"/><rect x="10" y="16" width="24" height="13" rx="6" fill="#17142E"/><g class="eyes"><circle cx="17" cy="22.5" r="2.8" fill="#00C2A0"/><circle cx="27" cy="22.5" r="2.8" fill="#00C2A0"/></g><path d="M17.5 34 q4.5 3 9 0" fill="none" stroke="#17142E" stroke-width="2.2" stroke-linecap="round"/></g></svg>
+      <span>Sanchak Garg</span>
+    </a>
+    <ul>
+      <li><a class="link" href="../index.html#about">About</a></li>
+      <li><a class="link" href="../index.html#work" aria-current="page">Projects</a></li>
+      <li><a class="link" href="../index.html#experience">Experience</a></li>
+      <li><a class="link" href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="p-hero" data-mouse-root>
+  <div class="bgword" data-xspeed="-0.4" aria-hidden="true" style="top: auto; bottom: -30px; -webkit-text-stroke-color: rgba(23,20,46,.1);">spin · tilt · push</div>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
+      <span class="tag" style="color: #17142E;">Project 05 / 07</span>
+    </div>
+    <div class="p-grid">
+      <div>
+        <span class="tag" style="color: #17142E;">Open source · Spring 2026</span>
+        <h1 style="margin-top: 14px;">A robot that balances on <span class="marker" style="color: #fff; -webkit-text-stroke: 2px #17142E;">spin</span></h1>
+        <p class="lead">Wheelo is a single-axis balancing robot. Instead of driving its wheels to catch itself, it tilts two spinning flywheels and uses the gyroscopic torque that comes out to push itself back upright. The firmware, CAD and print files are all open source.</p>
+      </div>
+      <div class="p-art">
+        <div class="wheelo-demo" data-speed="0.06" data-mouse="-10">
+          <figure class="figure">
+            <div class="yt-box tall">
+              <a class="yt" data-yt="aaRE76FrkvM" href="https://www.youtube.com/watch?v=aaRE76FrkvM" target="_blank" rel="noopener" aria-label="Play the Wheelo demo video">
+                <img src="../assets/img/wheelo/demo-poster.jpg" alt="" width="404" height="720">
+                <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="#17142E"/></svg></span>
+              </a>
+            </div>
+          </figure>
+        </div>
+        <div style="position: absolute; top: 4%; left: -2%; z-index: 3;" data-mouse="22" data-speed="-0.15">
+          <div class="sticker" style="position: relative; transform: rotate(-5deg);">the demo ↓</div>
+        </div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Design and firmware</dd></div>
+      <div><dt>Balances with</dt><dd>Scissored CMG</dd></div>
+      <div><dt>Brain</dt><dd>XIAO ESP32-C3</dd></div>
+      <div><dt>Licence</dt><dd>MIT, on GitHub</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============ HOW IT STAYS UP ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">01 —</span>
+        <h2>How it stays <span class="hl" style="background-image: linear-gradient(104deg, transparent 2%, rgba(140, 170, 70, .45) 3% 96%, transparent 97%);">up</span></h2>
+      </div>
+      <div class="main reveal">
+        <p>Most balancing robots stay up by driving their wheels back under themselves. Wheelo uses a <b>control moment gyroscope (CMG)</b> instead. Tilt a spinning flywheel and it pushes back with a torque at right angles to the tilt. Wheelo tilts its flywheels on purpose and aims that push to stand itself back up.</p>
+        <p class="pull">Two flywheels, spinning opposite ways, geared together.</p>
+        <p>That's the <b>scissored</b> part. The two flywheels counter-rotate and their gimbals are geared together, so the torque Wheelo needs adds up while the yaw and roll each one would add on its own cancel out.</p>
+        <figure class="figure" style="margin-top: 10px; --r: .6deg;">
+          <div class="yt-box">
+            <a class="yt" data-yt="aowIbTuXIWc" href="https://www.youtube.com/watch?v=aowIbTuXIWc" target="_blank" rel="noopener" aria-label="Play the video on how Wheelo works">
+              <img src="../assets/img/wheelo/working-principle-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-tag">Working principle</span>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="#17142E"/></svg></span>
+            </a>
+          </div>
+          <figcaption>The working principle, explained on the robot.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE LOOP ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">02 —</span>
+      <h2>The loop, 100 times a second</h2>
+      <p class="lead">Every 10 ms, Wheelo reads how far it's leaning, works out a correction and moves the gimbal.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="box"><span class="tag">Sense</span><h3>IMU</h3><p>An MPU6050 / 6500, cleaned up by a Mahony filter with median and low-pass stages.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box hot"><span class="tag" style="color: #17142E;">Decide</span><h3>Angle PID</h3><p style="color: #17142E;">In the style of XRobots' V2: it outputs where the gimbal should be.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Tilt</span><h3>Gimbal servo</h3><p>An ST3215 serial bus servo, driven over a 1 Mbps line.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M6 22 C 16 14, 26 30, 36 22"/><path d="M29 15 L37 22 L29 29"/></svg></div>
+      <div class="box"><span class="tag">Push</span><h3>Flywheels</h3><p>Tilting them while they spin makes the torque that rights the robot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GETTING THE ANGLE RIGHT ============ -->
+<section class="section" style="background: var(--paper-2); border-block: 2.5px solid var(--ink);">
+  <div class="wrap">
+    <div class="prose">
+      <div class="side reveal">
+        <span class="num">03 —</span>
+        <h2>Getting the angle right</h2>
+      </div>
+      <div class="main">
+        <p class="reveal">The flywheels shake the whole robot, so the raw accelerometer angle is mostly noise. I swapped a complementary filter and deadband for a Mahony filter, and wrote a script that replays recorded IMU data through it off the robot, so filter changes can be checked before they go on the robot.</p>
+        <figure class="figure reveal" style="--r: -.6deg;">
+          <a class="zoom" href="../assets/img/wheelo/sim-filter-results.png"><img src="../assets/img/wheelo/sim-filter-results.png" alt="Three plots over 120 seconds: filtered angle estimates staying within about a degree of zero, a gyro bias estimate tracking a rising true bias, and a raw accelerometer angle swinging about plus or minus 17 degrees" width="1440" height="1080" loading="lazy"></a>
+          <figcaption>Simulation: the raw accelerometer angle swings by about ±17° (bottom), the filtered angle stays within about a degree of true (top), and the Mahony filter tracks a slowly growing gyro bias (middle).</figcaption>
+        </figure>
+        <p class="reveal">The balance target isn't fixed either. A setpoint accumulator slowly moves it toward the angle the chassis naturally leans at, so the gimbal doesn't park at the end of its travel and run out of room for the next correction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="num">04 —</span>
+      <h2>What's inside</h2>
+    </div>
+    <div class="facts">
+      <div class="card fact reveal" style="--r: -1deg;"><div class="big">ESP32-C3</div><h3>Brain</h3><p>A Seeed XIAO ESP32-C3 runs the 100 Hz loop and the WiFi.</p></div>
+      <div class="card fact reveal" style="--d: .08s;"><div class="big">MPU6050</div><h3>Sensing</h3><p>An MPU6050 or MPU6500 over I2C, for how far it leans and how fast.</p></div>
+      <div class="card fact reveal" style="--r: 1deg; --d: .16s;"><div class="big">ST3215</div><h3>Gimbal</h3><p>A Waveshare serial bus servo on a 1 Mbps half-duplex line, read back every 50 ms.</p></div>
+      <div class="card fact reveal" style="--r: .6deg;"><div class="big">BLDC</div><h3>Flywheels</h3><p>A BLDC motor and ESC on a 2S–3S LiPo, with the throttle capped at 30% for safety.</p></div>
+      <div class="card fact reveal" style="--d: .08s;"><div class="big">Web UI</div><h3>Dashboard</h3><p>At wheelo.local: live PID tuning, telemetry, IMU calibration and balance start/stop.</p></div>
+      <div class="card fact reveal" style="--r: -.6deg; --d: .16s;"><div class="big">OTA</div><h3>Updates</h3><p>After the first flash over USB, new firmware goes over WiFi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPEN SOURCE ============ -->
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="card credits reveal" style="background: #F2F6E3;">
+      <span class="tag" style="color: #17142E;">Open source · MIT</span>
+      <h2>Build your own</h2>
+      <p>Everything is in the repo: the PlatformIO firmware, the print files, and the Python tools for filter tuning and telemetry. The CAD is on Onshape. The balance loop follows the direct-position PID from XRobots' V2.</p>
+      <div class="credit-links">
+        <a class="btn" href="https://github.com/SanchakGarg/wheelo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          SanchakGarg/wheelo</a>
+        <a class="btn ghost" href="https://cad.onshape.com/documents/1c7d4ff26d1dc69175c3ae98/w/5cd2b66e5aeb4751e0f29f10/e/76622d04818cc6738350398c" target="_blank" rel="noopener">CAD on Onshape</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next" href="tonk.html" style="--c: #FF7A1A;">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color: #17142E;">Next project · 06</span>
+      <h2>Tonk, a heavy-duty UGV</h2>
+    </div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+  </div>
+</a>
+<footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
+
+</main>
+<script src="../assets/js/site.js?v=20261130"></script>
+</body>
+</html>

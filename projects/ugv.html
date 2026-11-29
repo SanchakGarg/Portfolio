@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body style="--accent: #00C2A0;">
@@ -37,7 +37,7 @@
   <div class="wrap">
     <div class="crumbs">
       <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
-      <span class="tag" style="color: #17142E;">Project 04 / 06</span>
+      <span class="tag" style="color: #17142E;">Project 04 / 07</span>
     </div>
     <div class="p-grid">
       <div>
@@ -204,22 +204,28 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="num">04 —</span>
-      <h2>Build log</h2>
+      <h2>The design</h2>
     </div>
-    <!-- TODO: replace each .slot with a <figure class="figure"> holding your photo -->
-    <div class="gallery">
-      <div class="slot reveal">The UGV<span>add photo</span></div>
-      <div class="slot reveal" style="--d: .08s;">A vSLAM map of the lab<span>add screenshot</span></div>
-      <div class="slot reveal" style="--d: .16s;">A UWB anchor<span>add photo</span></div>
+    <div class="gallery two">
+      <figure class="figure full reveal">
+        <div class="lid-stage">
+          <img src="../assets/img/ugv/main-assembly-lid-off.jpg" alt="CAD render of the four-wheeled UGV with its lid off: four geared motors, motor drivers, a battery pack and the controller board inside" width="2400" height="1697" loading="lazy">
+          <img class="lid-on" src="../assets/img/ugv/main-assembly-lid-on.jpg" alt="" width="2400" height="1697" loading="lazy">
+          <span class="lbl l">lid off</span><span class="lbl r">lid on</span>
+          <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#17142E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 3 12 9 18"/><polyline points="15 6 21 12 15 18"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to take the lid off the UGV">
+        </div>
+        <figcaption>The UGV in CAD. Drag across to take the lid off and see the motors, drivers, battery pack and electronics inside.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<a class="next" href="tonk.html" style="--c: #FF7A1A;">
+<a class="next" href="wheelo.html" style="--c: #C5D38C;">
   <div class="wrap">
     <div>
       <span class="tag" style="color: #17142E;">Next project · 05</span>
-      <h2>Tonk, a heavy-duty UGV</h2>
+      <h2>Wheelo</h2>
     </div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
   </div>
@@ -227,6 +233,6 @@
 <footer class="site-foot"><div class="wrap"><span>© <span data-year>2026</span> Sanchak Garg</span><a href="../index.html#contact">Get in touch</a></div></footer>
 
 </main>
-<script src="../assets/js/site.js?v=20261116"></script>
+<script src="../assets/js/site.js?v=20261130"></script>
 </body>
 </html>

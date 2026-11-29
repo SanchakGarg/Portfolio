@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@300..800&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261116">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
   <script>document.documentElement.classList.add('js');</script>
   <script type="importmap">
     { "imports": {
@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="crumbs">
       <a href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>All projects</a>
-      <span class="tag">Project 01 / 06</span>
+      <span class="tag">Project 01 / 07</span>
     </div>
     <div class="p-grid">
       <div>
@@ -186,7 +186,7 @@
           <li>Tested fits with a lot of printed test pieces: LED panels and lid clearances, until the plates snapped together right.</li>
         </ul>
         <p class="pull" style="margin-top: 14px;">Since then: a planner for building new walls.</p>
-        <p>I wrote <b>Hexagon-generator</b>, a web tool that reads the wall's Onshape model, works out the honeycomb layout and how the nodes join, and helps plan the wiring and the parts list. It shows everything in 3D, and it's where the model above comes from.</p>
+        <p>I wrote <b>Hexagon-generator</b>, a web tool that reads the wall's Onshape model, works out the honeycomb layout and how the nodes join, and helps plan the wiring and the parts list. It shows everything in 3D, draws the wall with its dimensions, and can put the build on a real wall in AR on an iPhone or iPad. It's where the model above comes from.</p>
         <p><a class="btn" href="https://github.com/SanchakGarg/Hexagon-generator" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           Hexagon-generator on GitHub</a></p>
@@ -222,11 +222,29 @@
       <span class="num">06 —</span>
       <h2>Photos</h2>
     </div>
-    <!-- TODO: replace each .slot with <figure class="figure"><img src="../assets/img/..." alt="..."><figcaption>...</figcaption></figure> -->
-    <div class="gallery">
-      <div class="slot reveal">The wall lit up mid-search<span>add photo</span></div>
-      <div class="slot reveal" style="--d: .08s;">An open node with its PCB<span>add photo</span></div>
-      <div class="slot reveal" style="--d: .16s;">The old hard-wired version<span>add photo</span></div>
+    <div class="gallery photos">
+      <figure class="figure full reveal">
+        <a class="zoom" href="../assets/img/hexagon/wall-visualisation.jpg"><img src="../assets/img/hexagon/wall-visualisation.jpg" alt="AR view of the full hexagon wall glowing white on a corridor wall: four hexagons on top, three below" width="1600" height="1200" loading="lazy" style="object-position: 50% 55%;"></a>
+        <figcaption>An AR view of the full wall from <a href="https://github.com/SanchakGarg/Hexagon-generator" target="_blank" rel="noopener">Hexagon-generator</a>: seven hexagons at the Makerspace.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <a class="zoom" href="../assets/img/hexagon/lit-section-lab.jpg"><img src="../assets/img/hexagon/lit-section-lab.jpg" alt="A section of the wall glowing purple above a lab desk, with wires running down to a power supply" width="1200" height="1600" loading="lazy" style="object-position: 50% 30%;"></a>
+      </figure>
+      <figure class="figure reveal" style="--d: .08s;">
+        <a class="zoom" href="../assets/img/hexagon/node-pcb-panel.jpg"><img src="../assets/img/hexagon/node-pcb-panel.jpg" alt="A green panel of five hexagonal node PCBs with white connectors fitted" width="720" height="1280" loading="lazy" style="object-position: 50% 42%;"></a>
+        <figcaption>A panel of node PCBs with their connectors fitted.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d: .16s;">
+        <a class="zoom" href="../assets/img/hexagon/hexagon-on-backboard.jpg"><img src="../assets/img/hexagon/hexagon-on-backboard.jpg" alt="One hexagon of black edges and nodes laid out on a white hexagonal backboard on the floor" width="899" height="1599" loading="lazy" style="object-position: 50% 48%;"></a>
+        <figcaption>One hexagon laid out on its backboard.</figcaption>
+      </figure>
+      <figure class="figure wide reveal">
+        <a class="zoom fit" href="../assets/img/hexagon/wall-front-view.jpg"><img src="../assets/img/hexagon/wall-front-view.jpg" alt="Front-view drawing of the layout: 4.157 m by 2.1 m of hexagons on a 5.08 m by 2.8 m wall" width="1600" height="1200" loading="lazy"></a>
+        <figcaption>Front view from <a href="https://github.com/SanchakGarg/Hexagon-generator" target="_blank" rel="noopener">Hexagon-generator</a>: 4.157 m × 2.1 m of hexagons on a 5.08 m × 2.8 m wall.</figcaption>
+      </figure>
+      <figure class="figure reveal" style="--d: .08s;">
+        <a class="zoom" href="../assets/img/hexagon/lit-closeup.jpg"><img src="../assets/img/hexagon/lit-closeup.jpg" alt="Close-up of several hexagons glowing purple on a white wall" width="605" height="513" loading="lazy"></a>
+      </figure>
     </div>
   </div>
 </section>
@@ -245,7 +263,7 @@
 </main>
 
 <script src="../assets/data/hexwall-data.js?v=20261119"></script>
-<script src="../assets/js/site.js?v=20261116"></script>
+<script src="../assets/js/site.js?v=20261130"></script>
 <script type="module" src="../assets/js/pcb-viewer.js?v=20261119"></script>
 <script type="module">
 import * as THREE from 'three';
